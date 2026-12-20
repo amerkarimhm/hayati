@@ -1,0 +1,453 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive, noimageindex">
+<meta name="googlebot" content="noindex, nofollow">
+<meta name="theme-color" content="#05070c">
+<title>لو حياتي بقت موقع</title>
+<meta name="description" content="حياة عامر كريم، لو اتحولت لفيلم.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800&family=Amiri:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#05070c;
+    --sand:#f1ebe2;
+    --sand-2:#cdc4b9;
+    --muted:#837b72;
+    --amber:#e0a458;
+    --blue:#6f93a8;
+    --hair:rgba(241,235,226,.09);
+    --pad:22px;
+    --p:0;
+  }
+  *{box-sizing:border-box}
+  html{background:var(--ink);color:var(--sand);-webkit-text-size-adjust:100%}
+  body{
+    margin:0;overflow-x:hidden;
+    font-family:"Tajawal",system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;
+    background:var(--ink);
+  }
+
+  /* ---------- light ---------- */
+  .grade{position:fixed;inset:0;z-index:0;pointer-events:none;background:var(--ink)}
+  .glow{position:fixed;inset:0;z-index:0;pointer-events:none;will-change:opacity}
+  .glow--dawn{
+    background:radial-gradient(70% 50% at 80% 0%, rgba(224,164,88,.20), transparent 65%);
+    opacity:.55;
+  }
+  .glow--day{
+    background:radial-gradient(80% 60% at 20% 40%, rgba(150,168,175,.13), transparent 65%);
+    opacity:0;
+  }
+  .glow--dusk{
+    background:radial-gradient(75% 60% at 85% 80%, rgba(224,140,88,.16), transparent 65%);
+    opacity:0;
+  }
+  .glow--night{
+    background:radial-gradient(80% 60% at 10% 100%, rgba(88,116,140,.20), transparent 68%);
+    opacity:0;
+  }
+  .vignette{position:fixed;inset:0;z-index:58;pointer-events:none;box-shadow:inset 0 0 150px 34px rgba(0,0,0,.78)}
+  .grain{
+    position:fixed;inset:-40%;z-index:59;pointer-events:none;opacity:.055;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/></filter><rect width='200' height='200' filter='url(%23n)' opacity='0.6'/></svg>");
+    animation:grain 7s steps(5) infinite;
+  }
+  @keyframes grain{
+    0%{transform:translate(0,0)}20%{transform:translate(-2%,2%)}40%{transform:translate(2%,-2%)}
+    60%{transform:translate(-2%,-1%)}80%{transform:translate(2%,1%)}100%{transform:translate(0,0)}
+  }
+  .bars::before,.bars::after{content:"";position:fixed;inset-inline:0;height:13px;z-index:57;pointer-events:none;background:#000;opacity:.6}
+  .bars::before{inset-block-start:0}
+  .bars::after{inset-block-end:0}
+  #stars{position:fixed;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;opacity:.45}
+
+  .progress{position:fixed;inset-block-start:0;inset-inline:0;height:1px;z-index:70;background:rgba(241,235,226,.06)}
+  .progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--amber),var(--blue))}
+
+  .sound{
+    position:fixed;inset-block-end:24px;inset-inline-start:16px;z-index:72;
+    display:inline-flex;align-items:center;gap:8px;
+    background:rgba(5,7,12,.5);border:1px solid var(--hair);color:var(--sand-2);
+    padding:9px 14px;border-radius:999px;font:inherit;font-size:11.5px;cursor:pointer;
+    backdrop-filter:blur(6px);transition:.3s;
+  }
+  .sound:hover{color:var(--sand);border-color:rgba(241,235,226,.22)}
+  .sound:focus-visible{outline:1px solid var(--amber);outline-offset:3px}
+  .sound i{width:6px;height:6px;border-radius:50%;background:var(--muted);transition:.3s}
+  .sound.on i{background:var(--amber);box-shadow:0 0 0 3px rgba(224,164,88,.14)}
+
+  /* ---------- the reel ---------- */
+  main{position:relative;z-index:2;max-width:760px;margin:0 auto;padding:0 var(--pad)}
+
+  .open{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:14vh 0 10vh}
+  .slug{
+    margin:0 0 26px;font-size:10.5px;color:var(--blue);direction:ltr;text-align:start;
+    letter-spacing:.36em;text-transform:uppercase;
+  }
+  .open h1{margin:0 0 14px;font-weight:800;line-height:1.05;font-size:clamp(2.5rem,11.5vw,5.2rem)}
+  .sub{
+    margin:0 0 40px;font-size:10px;color:var(--muted);direction:ltr;text-align:start;
+    letter-spacing:.32em;text-transform:uppercase;
+  }
+  .open p{color:var(--sand-2);font-size:clamp(1rem,4vw,1.15rem);line-height:2;max-width:40ch;margin:0 0 10px}
+  .open p.meta{font-size:12.5px;color:var(--muted);line-height:1.9;margin-top:22px}
+  .start{
+    display:inline-flex;align-items:center;gap:12px;margin-top:22px;
+    background:none;border:1px solid rgba(241,235,226,.28);color:var(--sand);
+    padding:14px 26px;border-radius:999px;font:inherit;font-size:14.5px;cursor:pointer;
+    transition:.35s;width:fit-content;
+  }
+  .start:hover{border-color:var(--amber);color:var(--amber)}
+  .start:focus-visible{outline:2px solid var(--amber);outline-offset:4px}
+  .start span{display:block;width:0;height:0;border-block:5px solid transparent;border-inline-end:8px solid currentColor}
+  .quiet{display:block;margin-top:12px;background:none;border:0;color:var(--muted);font:inherit;font-size:12px;cursor:pointer;padding:6px 0;width:fit-content}
+  .quiet:hover{color:var(--sand-2)}
+  .scrollhint{position:absolute;inset-block-end:34px;font-size:11.5px;color:var(--muted);display:flex;align-items:center;gap:10px}
+  .scrollhint i{display:block;width:1px;height:30px;background:linear-gradient(var(--amber),transparent);animation:drop 2.6s ease-in-out infinite}
+  @keyframes drop{0%,100%{opacity:.15;transform:scaleY(.5)}50%{opacity:1;transform:scaleY(1)}}
+
+  .beat{padding:22vh 0;font-size:clamp(1.05rem,4.2vw,1.35rem);line-height:1.95;color:var(--sand-2);max-width:46ch}
+  .beat--big{padding:26vh 0;font-size:clamp(1.9rem,8.6vw,3.6rem);font-weight:800;line-height:1.25;color:var(--sand)}
+  .beat--huge{padding:30vh 0;font-size:clamp(2.6rem,13vw,5.4rem);font-weight:800;line-height:1.05;color:var(--sand)}
+  .beat--center{margin-inline:auto;text-align:center;max-width:34ch}
+  .beat--say{font-family:"Amiri",serif;font-size:clamp(1.35rem,5.8vw,2.1rem);line-height:1.75;color:var(--sand)}
+  .beat--ayah{font-family:"Amiri",serif;font-size:clamp(1.3rem,5.4vw,1.9rem);line-height:1.9;color:var(--sand);text-align:center;margin-inline:auto}
+  .beat--quiet{color:var(--muted);font-size:clamp(.98rem,3.9vw,1.1rem)}
+  .beat--quiet a{color:var(--sand-2)}
+  .beat em{font-style:normal;color:var(--amber)}
+  .beat--cool em{color:var(--blue)}
+  .silence{height:18vh}
+  .hairline{width:1px;height:16vh;background:linear-gradient(transparent, rgba(224,164,88,.5), transparent);margin:0 auto}
+
+  .js .fade{opacity:0;transform:translateY(18px);filter:blur(6px);transition:opacity 1.3s cubic-bezier(.2,.7,.2,1),transform 1.3s cubic-bezier(.2,.7,.2,1),filter 1.3s cubic-bezier(.2,.7,.2,1)}
+  .js .fade.in{opacity:1;transform:none;filter:none}
+
+  /* ---------- end ---------- */
+  .end{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:20vh 0 14vh}
+  .end h2{margin:0 0 26px;font-weight:800;line-height:1.2;font-size:clamp(2rem,8.6vw,3.6rem)}
+  .end p{font-size:clamp(1rem,4vw,1.2rem);line-height:2;color:var(--sand-2);max-width:42ch;margin:0 0 16px}
+  .cta{
+    display:inline-flex;align-items:center;gap:10px;margin-top:12px;text-decoration:none;
+    color:var(--ink);background:var(--sand);padding:14px 26px;border-radius:999px;
+    font-weight:700;font-size:15px;transition:.35s;width:fit-content;
+  }
+  .cta:hover{background:var(--amber)}
+  .cta:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+  .credits{margin-top:46px;padding-top:20px;border-top:1px solid var(--hair);font-size:11.5px;color:var(--muted);line-height:2}
+  .credits b{color:var(--sand-2);font-weight:500}
+
+  @media (min-width:768px){
+    :root{--pad:0px}
+    main{max-width:820px;padding-inline:48px}
+    .beat{max-width:54ch}
+    .scrollhint{inset-inline-start:0}
+  }
+  @media (min-width:1000px){
+    main{margin-inline-start:8vw;margin-inline-end:auto;padding-inline:0;max-width:780px}
+    .open h1{font-size:clamp(3rem,6.4vw,5.6rem)}
+    .beat{padding:24vh 0}
+    .beat--huge{padding:32vh 0}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .js .fade{opacity:1;transform:none;filter:none;transition:none}
+    .grain,.scrollhint i{animation:none}
+    html{scroll-behavior:auto}
+  }
+  @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style>
+</head>
+<body class="bars">
+<div class="grade" aria-hidden="true"></div>
+<div class="glow glow--dawn" aria-hidden="true"></div>
+<div class="glow glow--day" aria-hidden="true"></div>
+<div class="glow glow--dusk" aria-hidden="true"></div>
+<div class="glow glow--night" aria-hidden="true"></div>
+<canvas id="stars" aria-hidden="true"></canvas>
+<div class="grain" aria-hidden="true"></div>
+<div class="vignette" aria-hidden="true"></div>
+<div class="progress" aria-hidden="true"><span id="bar"></span></div>
+
+<button class="sound" id="sound" type="button" aria-pressed="false"><i></i><span>موسيقى</span></button>
+
+<main class="reel">
+  <section class="open" id="top">
+    <p class="slug">Amer Karim</p>
+    <h1>لو حياتي<br>بقت موقع.</h1>
+    <p class="sub">A life, as a film</p>
+    <p class="fade">مش سيرة ذاتية، ومش بورتفوليو. ده فيلم قصير عن حياة واحد من القليوبية، بيدور على حاجة اسمها بكرة.</p>
+    <p class="fade meta" id="counters"></p>
+    <button class="start fade" id="startBtn" type="button"><span></span> ابدأ</button>
+    <button class="quiet fade" id="quietBtn" type="button">من غير موسيقى</button>
+    <div class="scrollhint" aria-hidden="true"><i></i> الحكاية بتبدأ من الفجر</div>
+  </section>
+
+  <p class="beat beat--huge fade">٤:٥٠ ص.</p>
+
+  <p class="beat fade">الدنيا ساكتة لدرجة إني بسمع صوت القلم وهو بيعدي على الورق.</p>
+
+  <p class="beat beat--say fade">أصلي، أفتح الكتاب، وأقول لنفسي نفس الجملة كل يوم: <em>بكرة هبقى مهندس</em>.</p>
+
+  <div class="silence" aria-hidden="true"></div>
+
+  <p class="beat fade">أنا من القليوبية. مكان هادي على طرف الدلتا، بيوصّلك القاهرة في نص ساعة، وبيفضل حاسس إنك بعيد.</p>
+
+  <p class="beat fade">شوارع أعرف كل حجر فيها، وبيت عمره ما كان هادي.</p>
+
+  <p class="beat fade">ولما أزهق من الورق، بطلع على السطح. من فوق، الدنيا بتبان أصغر، والامتحان بيفضل بنفس حجمه.</p>
+
+  <div class="hairline" aria-hidden="true"></div>
+
+  <p class="beat beat--big fade">تالتة ثانوي، ٢٠٢٧.<br>علمي رياضة.</p>
+
+  <p class="beat fade">سنة بتاخد منك كل حاجة، وبترجّعلك حاجة واحدة: إنك تعرف مين إنت لما الدنيا تضغط.</p>
+
+  <p class="beat beat--say beat--cool fade">الناس بتقول سنة مصيرية. أنا شايفها سنة كشف.</p>
+
+  <div class="silence" aria-hidden="true"></div>
+
+  <p class="beat beat--huge fade">مهندس.</p>
+
+  <p class="beat fade">من وأنا صغير، لما حد يسألني عايز تبقى إيه، مكنتش بفكر. الإجابة كانت جاهزة قبل السؤال.</p>
+
+  <p class="beat fade">مش عشان شكل المهنة. عشان بحب أفهم الحاجة لآخرها، ولسه مش عارف أبطّل أفكّك أي حاجة لأجزاء عشان أشوف بتشتغل إزاي.</p>
+
+  <p class="beat beat--say fade">Senior 2027 — One Day or Day One.</p>
+
+  <div class="hairline" aria-hidden="true"></div>
+
+  <p class="beat fade">بدأت بـ MIT App Inventor، وطلعلي لقب «مبدع في MIT App Inventor»، ومن ساعتها مش ببطّل.</p>
+
+  <p class="beat fade">بايثون، مواقع، تطبيقات، وأدوات صغيرة بتخلّي حياة حد أسهل. مئات المشاريع، وكل واحد فيهم كان فكرة جاتلي في نص الليل.</p>
+
+  <p class="beat beat--say fade">الحلم من غير تنفيذ كلام، والكلام مش بيعمّر.</p>
+
+  <div class="silence" aria-hidden="true"></div>
+
+  <p class="beat fade">وفيه حاجة تانية بعملها ومش بحكي عنها كتير: قناة بشرح فيها دين وسيرة وكتب، بصوت هادي وصور بتتحرك، بعد ما الناس تنام.</p>
+
+  <p class="beat fade">القناة مش باسمي، وده مقصود.</p>
+
+  <p class="beat beat--say beat--cool fade">اللي بيعمله الخير بيعمله لوجه الله، مش للترند.</p>
+
+  <div class="hairline" aria-hidden="true"></div>
+
+  <p class="beat fade">أم كلثوم، وردة، عبد الحليم، فيروز. الأغاني اللي بتقول اللي أنا مش عارف أقوله.</p>
+
+  <p class="beat fade">الليل، والبحر، والطيارة اللي بتعدّي وأنا رافع عيني. وهاري بوتر. ولغات بتعلمها لوحدي، آخرها العبري، لمجرد إن اللغة نفسها بتشدّني.</p>
+
+  <p class="beat fade">بطفي النور، وبلبس حاجة واسعة، وبفتح فيلم أجنبي لوحدي. بحب اللقطة اللي بتقعد أطول من اللازم، والموسيقى اللي بتبدأ قبل الكلام، والأفلام اللي بتخلّيك ساكت بعد ما تخلص.</p>
+
+  <p class="beat beat--say beat--cool fade">بحب الحاجات اللي بتخلّيني أحسّ إن الدنيا أوسع من الأوضة اللي أنا فيها.</p>
+
+  <div class="silence" aria-hidden="true"></div>
+
+  <p class="beat fade">وسنة كاملة وأنا بدفع تمن حب مش ليا.</p>
+
+  <p class="beat fade">كل مرة أقول خلاص، ألاقي نفسي راجع لنفس الفيلم، ونفس المشهد، ونفس الوش.</p>
+
+  <p class="beat beat--say fade">الوجع مبيخلصش بالكلام، بيخلص بالوقت. وأنا ادّيت الوقت وقته.</p>
+
+  <div class="hairline" aria-hidden="true"></div>
+
+  <p class="beat fade">مش كل وقعة بتبان. ساعات بقع وأنا قاعد في نص أوضتي، والدنيا شغالة حواليا، وأنا مش قادر أفتح كتاب.</p>
+
+  <p class="beat fade">وفيه ليالي مكنتش عايز حد يكلّمني، وليالي كنت عايز أتكلم ومفيش حد سامع. وفيه ليلة حسّيت إن الموضوع أكبر مني، وإن مفيش فايدة مني.</p>
+
+  <p class="beat fade">أصعب حاجة مش إنك تقع. أصعب حاجة إنك تقنع نفسك إنك تستاهل تقوم تاني.</p>
+
+  <p class="beat beat--big fade">أنا قومت.</p>
+
+  <p class="beat beat--say fade">الوقوع مش الحكاية. الحكاية إني لسه بكتبها.</p>
+
+  <div class="silence" aria-hidden="true"></div>
+
+  <p class="beat fade">فيه رقم كان فيه كل حاجة: الشغل، والناس، والذكريات. اتقفل مرة واحدة، واتقفل تاني، ومن غير سبب واضح ليّ. اتعلمت إني مش ماسك كل حاجة، وإن ده مش معناه إني أسيبها.</p>
+
+  <p class="beat fade">وفي صيف ٢٠٢٦ اشتغلت ١٢ ساعة في اليوم. مكنتش فاهم أنا بعمل إيه بالظبط، بس عرفت إني أقدر أشيل يوم كامل لوحدي.</p>
+
+  <p class="beat fade">وبعدها بأسبوعين بنيت مئات المشاريع. أول مرة حسّيت إن اللي جوايا بقى برّه، ومحدش يقدر يقول عليه كلام.</p>
+
+  <p class="beat beat--say fade">اللي كسرني علّمني، واللي علّمني هو اللي بستخدمه دلوقتي.</p>
+
+  <div class="hairline" aria-hidden="true"></div>
+
+  <p class="beat fade">وفي وسط كل ده، فيه حاجة ثابتة. مسلم، وبحاول. بقرأ، وبسمع، وبنسى، وبفتكر.</p>
+
+  <p class="beat beat--ayah fade">﴿وَعَسَىٰ أَن تَكْرَهُوا شَيْئًا وَهُوَ خَيْرٌ لَّكُمْ﴾</p>
+
+  <p class="beat beat--say fade">الآية دي ماشي بيها السنة دي كلها.</p>
+
+  <div class="silence" aria-hidden="true"></div>
+
+  <p class="beat fade">النهاردة: بذاكر، وببني، وبتعلم، وبستنى يونيو ٢٠٢٧.</p>
+
+  <p class="beat fade" id="countdown">مش عارف بكرة شكله إيه.</p>
+
+  <p class="beat beat--big fade">بس عارف إني مش هبطّل.</p>
+
+  <section class="end" id="end">
+    <h2 class="fade">لو حياتي بقت موقع،<br>فده اللينك.</h2>
+    <p class="fade">الموقع ده لسه بيتكتب. الفصل الجاي مش متخطط، وده أحلى حاجة فيه.</p>
+    <p class="fade">مفيش صور لحد هنا، وده مقصود: الناس اللي في حياتي مش محتاجة تتحوّل لمحتوى.</p>
+    <p class="fade"><a class="cta" href="mailto:amerkarimahmed114@gmail.com">كلّمني</a></p>
+    <div class="credits fade"><b>عامر كريم</b> · القليوبية، مصر · ٢٠٢٦<br>صفحة مش مفهرسة في محركات البحث، وبتتفتح باللينك بس.</div>
+  </section>
+</main>
+
+<script>
+(function(){
+  var root = document.documentElement;
+  root.classList.add('js');
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* dates */
+  (function(){
+    var now = new Date();
+    var days = Math.floor((now - new Date(2002,4,15)) / 86400000);
+    var left = Math.max(0, Math.ceil((new Date(2027,5,1) - now) / 86400000));
+    var f = function(n){ return n.toLocaleString('ar-EG'); };
+    var c = document.getElementById('counters');
+    if(c) c.textContent = 'عشت لحد النهاردة ' + f(days) + ' يوم، وفاضل ' + f(left) + ' يوم على يونيو ٢٠٢٧.';
+    var d = document.getElementById('countdown');
+    if(d) d.textContent = 'فاضل ' + f(left) + ' يوم على يونيو ٢٠٢٧.';
+  })();
+
+  /* fade in */
+  (function(){
+    var items = document.querySelectorAll('.fade');
+    if(!('IntersectionObserver' in window)){
+      for(var i=0;i<items.length;i++) items[i].classList.add('in');
+      return;
+    }
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, {rootMargin:'0px 0px -8% 0px', threshold:0.2});
+    for(var i=0;i<items.length;i++) io.observe(items[i]);
+  })();
+
+  /* progress + light */
+  (function(){
+    var bar = document.getElementById('bar');
+    var dawn = document.querySelector('.glow--dawn'),
+        day = document.querySelector('.glow--day'),
+        dusk = document.querySelector('.glow--dusk'),
+        night = document.querySelector('.glow--night');
+    var ticking = false;
+    function lerp(a,b,t){ return a + (b-a)*t; }
+    function ramp(p, start, end){ return Math.max(0, Math.min(1, (p-start)/(end-start))); }
+    function update(){
+      var h = document.documentElement;
+      var max = h.scrollHeight - window.innerHeight;
+      var p = max > 0 ? window.scrollY / max : 0;
+      bar.style.width = (p*100).toFixed(2) + '%';
+      /* dawn -> day -> dusk -> night across the reel */
+      dawn.style.opacity  = (1 - ramp(p, .05, .28)).toFixed(3);
+      day.style.opacity   = (ramp(p, .08, .3) * (1 - ramp(p, .42, .62))).toFixed(3);
+      dusk.style.opacity  = (ramp(p, .45, .66) * (1 - ramp(p, .72, .88))).toFixed(3);
+      night.style.opacity = ramp(p, .7, .95).toFixed(3);
+      ticking = false;
+    }
+    window.addEventListener('scroll', function(){ if(!ticking){ ticking = true; requestAnimationFrame(update); } }, {passive:true});
+    window.addEventListener('resize', update);
+    update();
+  })();
+
+  /* ambient pad */
+  var pad = null, soundBtn = document.getElementById('sound'), soundOn = false;
+  function buildPad(){
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if(!AC) return null;
+    var ctx = new AC();
+    var master = ctx.createGain(); master.gain.value = 0.0001;
+    var lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 620; lp.Q.value = 0.4;
+    lp.connect(master); master.connect(ctx.destination);
+    var oscs = [0,1,2].map(function(i){
+      var o = ctx.createOscillator();
+      o.type = i === 2 ? 'triangle' : 'sine';
+      o.frequency.value = [130.81,196.00,261.63][i];
+      var g = ctx.createGain(); g.gain.value = i === 2 ? 0.3 : 0.55;
+      o.connect(g); g.connect(lp); o.start();
+      return o;
+    });
+    var lfo = ctx.createOscillator(); lfo.frequency.value = 0.05;
+    var lg = ctx.createGain(); lg.gain.value = 130;
+    lfo.connect(lg); lg.connect(lp.frequency); lfo.start();
+    var chords = [[130.81,196.00,261.63],[110.00,164.81,220.00],[98.00,146.83,196.00],[116.54,174.61,233.08]];
+    var ci = 0;
+    var timer = setInterval(function(){
+      ci = (ci+1) % chords.length;
+      var c = chords[ci];
+      for(var i=0;i<oscs.length;i++) oscs[i].frequency.linearRampToValueAtTime(c[i], ctx.currentTime + 6);
+    }, 13000);
+    return {ctx:ctx, master:master, stop:function(){ clearInterval(timer); try{ oscs.forEach(function(o){o.stop();}); lfo.stop(); ctx.close(); }catch(e){} }};
+  }
+  function fadeTo(target, secs){
+    if(!pad) return;
+    var g = pad.master.gain, t = pad.ctx.currentTime;
+    g.cancelScheduledValues(t);
+    g.setValueAtTime(Math.max(g.value, 0.0001), t);
+    g.linearRampToValueAtTime(target, t + secs);
+  }
+  function setSound(on){
+    if(on){
+      if(!pad) pad = buildPad();
+      if(!pad) return;
+      if(pad.ctx.state === 'suspended') pad.ctx.resume();
+      fadeTo(0.05, 2.5);
+      soundOn = true;
+    } else {
+      if(pad) fadeTo(0.0001, 1.2);
+      soundOn = false;
+    }
+    soundBtn.classList.toggle('on', soundOn);
+    soundBtn.setAttribute('aria-pressed', soundOn ? 'true' : 'false');
+    soundBtn.querySelector('span').textContent = soundOn ? 'الموسيقى شغالة' : 'موسيقى';
+  }
+  soundBtn.addEventListener('click', function(){ setSound(!soundOn); });
+
+  function go(){
+    var t = document.getElementById('top');
+    var first = document.querySelector('.beat');
+    if(first) first.scrollIntoView({behavior: reduce ? 'auto' : 'smooth', block:'center'});
+  }
+  document.getElementById('startBtn').addEventListener('click', function(){ setSound(true); go(); });
+  document.getElementById('quietBtn').addEventListener('click', function(){ setSound(false); go(); });
+
+  /* stars */
+  (function(){
+    var canvas = document.getElementById('stars');
+    if(!canvas) return;
+    var ctx = canvas.getContext('2d'), stars = [], w = 0, h = 0;
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    function build(){
+      w = canvas.clientWidth; h = canvas.clientHeight;
+      canvas.width = w*dpr; canvas.height = h*dpr;
+      ctx.setTransform(dpr,0,0,dpr,0,0);
+      var n = Math.round((w*h)/17000);
+      stars = [];
+      for(var i=0;i<n;i++) stars.push({x:Math.random()*w, y:Math.random()*h, r:Math.random()*1.05+.2, a:Math.random()*.55+.15, s:Math.random()*.018+.004});
+    }
+    function draw(){
+      ctx.clearRect(0,0,w,h);
+      for(var i=0;i<stars.length;i++){
+        var st = stars[i]; st.a += st.s;
+        ctx.beginPath(); ctx.arc(st.x, st.y, st.r, 0, Math.PI*2);
+        ctx.fillStyle = 'rgba(241,235,226,' + (.14 + Math.abs(Math.sin(st.a))*.42).toFixed(3) + ')';
+        ctx.fill();
+      }
+      if(!reduce) requestAnimationFrame(draw);
+    }
+    build(); draw();
+    var t;
+    window.addEventListener('resize', function(){ clearTimeout(t); t = setTimeout(function(){ build(); if(reduce) draw(); }, 200); });
+  })();
+})();
+</script>
+</body>
+</html>
