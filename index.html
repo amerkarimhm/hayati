@@ -24,7 +24,8 @@
     --p:0;
   }
   *{box-sizing:border-box}
-  html{background:var(--ink);color:var(--sand);-webkit-text-size-adjust:100%}
+  html{background:var(--ink);color:var(--sand);-webkit-text-size-adjust:100%;overflow-x:clip}
+  body{overflow-x:clip}
   body{
     margin:0;overflow-x:hidden;
     font-family:"Tajawal",system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;
@@ -79,6 +80,117 @@
   .sound:focus-visible{outline:1px solid var(--amber);outline-offset:3px}
   .sound i{width:6px;height:6px;border-radius:50%;background:var(--muted);transition:.3s}
   .sound.on i{background:var(--amber);box-shadow:0 0 0 3px rgba(224,164,88,.14)}
+
+
+  /* ---------- pointer light ---------- */
+  #light{
+    position:fixed;inset:0;z-index:2;pointer-events:none;opacity:0;transition:opacity .8s;
+    background:radial-gradient(340px 340px at var(--mx,50%) var(--my,50%), rgba(224,164,88,.09), rgba(224,164,88,.03) 45%, transparent 70%);
+    mix-blend-mode:screen;
+  }
+  body.has-pointer #light{opacity:1}
+
+  /* ---------- secrets ---------- */
+  .secret{
+    background:none;border:0;padding:0;font:inherit;color:inherit;cursor:help;
+    border-bottom:1px dashed rgba(224,164,88,.45);transition:color .3s,border-color .3s;
+  }
+  .secret:hover,.secret:focus-visible,.secret[aria-expanded="true"]{color:var(--amber);border-bottom-color:var(--amber);outline:none}
+  .secret:focus-visible{outline:1px solid var(--amber);outline-offset:3px}
+  .aside{
+    display:block;max-height:0;overflow:hidden;opacity:0;
+    font-size:13.5px;line-height:1.95;font-weight:400;color:var(--muted);max-width:34ch;
+    border-inline-start:1px solid rgba(224,164,88,.35);padding-inline-start:0;margin-top:0;
+    transition:max-height .6s ease,opacity .5s ease,padding .5s ease,margin .5s ease;
+  }
+  .aside.open{max-height:14em;opacity:1;padding-inline-start:12px;margin-top:12px}
+  .beat{will-change:transform}
+
+
+  /* ---------- motion ---------- */
+  .typed::after{
+    content:"";display:inline-block;width:1px;height:.95em;background:var(--amber);
+    margin-inline-start:3px;vertical-align:-.1em;animation:caret 1.05s steps(1) infinite;
+  }
+  @keyframes caret{0%,49%{opacity:1}50%,100%{opacity:0}}
+  .rotator{display:inline-block;min-width:2ch;transition:opacity .45s ease,filter .45s ease,transform .45s ease}
+  .rotator.out{opacity:0;filter:blur(7px);transform:translateY(-7px)}
+  .drift{position:absolute;pointer-events:none;z-index:1;will-change:transform;opacity:.9}
+  .drift--ring{width:240px;height:240px;border:1px solid rgba(224,164,88,.13);border-radius:50%}
+  .drift--line{width:1px;height:200px;background:linear-gradient(transparent,rgba(111,147,168,.32),transparent)}
+  .drift--dot{width:5px;height:5px;border-radius:50%;background:rgba(224,164,88,.55);box-shadow:0 0 22px 7px rgba(224,164,88,.10)}
+  @media (prefers-reduced-motion:reduce){
+    .typed::after{display:none}
+    .drift{display:none}
+  }
+
+
+  /* ---------- the world ---------- */
+  .world{position:relative;padding:8vh 0 10vh}
+  .stage{
+    position:relative;width:100%;height:78svh;min-height:420px;max-height:760px;
+    border:1px solid var(--hair);border-radius:18px;overflow:hidden;background:#070a10;
+    touch-action:none;
+  }
+  #scene3d{display:block;width:100%;height:100%}
+  .stage__hud{
+    position:absolute;inset-block-start:12px;inset-inline-start:14px;display:flex;gap:8px;align-items:center;
+    font-size:11px;color:rgba(241,235,226,.6);pointer-events:none;direction:rtl;
+  }
+  .stage__hud b{font-weight:500;color:rgba(241,235,226,.85)}
+  .stage__card{
+    position:absolute;inset-inline:12px;inset-block-end:12px;display:flex;gap:12px;align-items:center;
+    justify-content:space-between;padding:12px 14px;border-radius:14px;
+    background:rgba(5,7,12,.72);border:1px solid var(--hair);backdrop-filter:blur(8px);
+    transform:translateY(130%);opacity:0;transition:transform .45s ease,opacity .45s ease;
+  }
+  .stage__card.show{transform:none;opacity:1}
+  .stage__card p{margin:0;font-size:13px;color:var(--sand-2);line-height:1.7}
+  .stage__card b{display:block;color:var(--sand);font-size:14px;margin-bottom:2px}
+  .enter{
+    flex:0 0 auto;background:var(--sand);color:var(--ink);border:0;border-radius:999px;
+    padding:10px 16px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;transition:.3s;
+  }
+  .enter:hover{background:var(--amber)}
+  .enter:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+  .joy{
+    position:absolute;inset-block-end:16px;inset-inline-start:16px;width:96px;height:96px;border-radius:50%;
+    border:1px solid rgba(241,235,226,.18);background:rgba(241,235,226,.04);touch-action:none;
+  }
+  .joy i{
+    position:absolute;inset-block-start:50%;inset-inline-start:50%;width:40px;height:40px;margin:-20px 0 0 -20px;
+    border-radius:50%;background:rgba(241,235,226,.35);
+  }
+  .stage__hint{
+    position:absolute;inset-block-end:16px;inset-inline-end:14px;font-size:11px;color:rgba(241,235,226,.45);
+    text-align:end;line-height:1.7;pointer-events:none;
+  }
+  .places{
+    display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;padding:0;list-style:none;
+  }
+  .places button{
+    background:none;border:1px solid var(--hair);border-radius:999px;color:var(--sand-2);
+    padding:7px 13px;font:inherit;font-size:12px;cursor:pointer;transition:.3s;
+  }
+  .places button:hover{border-color:var(--amber);color:var(--amber)}
+  .places button:focus-visible{outline:1px solid var(--amber);outline-offset:3px}
+  .placeview{
+    position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;justify-content:flex-end;
+    padding:24px;background:linear-gradient(180deg, rgba(5,7,12,.55), rgba(5,7,12,.94));
+    opacity:0;pointer-events:none;transition:opacity .4s ease;
+  }
+  .placeview.show{opacity:1;pointer-events:auto}
+  .placeview h3{margin:0 0 10px;font-size:clamp(1.3rem,5vw,1.9rem);color:var(--sand)}
+  .placeview p{margin:0 0 18px;font-size:15px;line-height:1.95;color:var(--sand-2);max-width:38ch}
+  .placeview button{
+    align-self:flex-start;background:none;border:1px solid rgba(241,235,226,.3);color:var(--sand);
+    border-radius:999px;padding:10px 18px;font:inherit;font-size:13px;cursor:pointer;
+  }
+  .placeview button:hover{border-color:var(--amber);color:var(--amber)}
+  @media (max-width:520px){
+    .stage{height:68svh;min-height:380px}
+    .stage__hint{display:none}
+  }
 
   /* ---------- the reel ---------- */
   main{position:relative;z-index:2;max-width:760px;margin:0 auto;padding:0 var(--pad)}
@@ -158,6 +270,12 @@
     html{scroll-behavior:auto}
   }
   @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+  /* ---------- الناس ---------- */
+  .cast{list-style:none;margin:0;padding:0;display:grid;gap:14px;grid-template-columns:1fr}
+  @media(min-width:700px){.cast{grid-template-columns:1fr 1fr}}
+  .cast li{border:1px solid var(--hair);border-radius:16px;padding:18px 20px;background:rgba(241,235,226,.02)}
+  .cast b{display:block;color:var(--sand);font-size:15px;margin-bottom:6px}
+  .cast span{display:block;color:var(--sand-2);font-size:14px;line-height:1.9}
 </style>
 </head>
 <body class="bars">
@@ -167,6 +285,7 @@
 <div class="glow glow--dusk" aria-hidden="true"></div>
 <div class="glow glow--night" aria-hidden="true"></div>
 <canvas id="stars" aria-hidden="true"></canvas>
+<div id="light" aria-hidden="true"></div>
 <div class="grain" aria-hidden="true"></div>
 <div class="vignette" aria-hidden="true"></div>
 <div class="progress" aria-hidden="true"><span id="bar"></span></div>
@@ -174,20 +293,25 @@
 <button class="sound" id="sound" type="button" aria-pressed="false"><i></i><span>موسيقى</span></button>
 
 <main class="reel">
+  <span class="drift drift--ring" data-speed="0.22" style="top:110vh;inset-inline-end:-90px" aria-hidden="true"></span>
+  <span class="drift drift--line" data-speed="-0.14" style="top:240vh;inset-inline-start:6px" aria-hidden="true"></span>
+  <span class="drift drift--dot" data-speed="0.34" style="top:330vh;inset-inline-start:18%" aria-hidden="true"></span>
+  <span class="drift drift--ring" data-speed="-0.18" style="top:520vh;inset-inline-start:-120px" aria-hidden="true"></span>
+  <span class="drift drift--line" data-speed="0.26" style="top:660vh;inset-inline-end:10px" aria-hidden="true"></span>
+  <span class="drift drift--dot" data-speed="-0.3" style="top:780vh;inset-inline-end:26%" aria-hidden="true"></span>
   <section class="open" id="top">
     <p class="slug">Amer Karim</p>
     <h1>لو حياتي<br>بقت موقع.</h1>
     <p class="sub">A life, as a film</p>
-    <p class="fade">مش سيرة ذاتية، ومش بورتفوليو. ده فيلم قصير عن حياة واحد من القليوبية، بيدور على حاجة اسمها بكرة.</p>
+    <p class="fade">مش سيرة ذاتية، ومش بورتفوليو. ده فيلم قصير عن حياة واحد من القليوبية، بيدور على حاجة اسمها <span class="rotator" data-words="بكرة|مهندس|نفسه|حاجة تفرحه">بكرة</span>.</p>
     <p class="fade meta" id="counters"></p>
-    <button class="start fade" id="startBtn" type="button"><span></span> ابدأ</button>
-    <button class="quiet fade" id="quietBtn" type="button">من غير موسيقى</button>
+    <p class="fade meta">مفيش أزرار غير الصوت. انزل بالراحة، ودوس على الكلمات اللي تحتها خط.</p>
     <div class="scrollhint" aria-hidden="true"><i></i> الحكاية بتبدأ من الفجر</div>
   </section>
 
-  <p class="beat beat--huge fade">٤:٥٠ ص.</p>
+  <p class="beat beat--huge fade"><button class="secret" type="button" aria-expanded="false">٤:٥٠ ص.</button><span class="aside">المنبه بيبقى ٤:٢٠ لما يكون فيه درس كيمياء بينزل مع الفجر. الفرق بين الاتنين إني بستنى المنبه يزنّ عشان أقوم.</span></p>
 
-  <p class="beat fade">الدنيا ساكتة لدرجة إني بسمع صوت القلم وهو بيعدي على الورق.</p>
+  <p class="beat fade" data-type>الدنيا ساكتة لدرجة إني بسمع صوت القلم وهو بيعدي على الورق.</p>
 
   <p class="beat beat--say fade">أصلي، أفتح الكتاب، وأقول لنفسي نفس الجملة كل يوم: <em>بكرة هبقى مهندس</em>.</p>
 
@@ -197,13 +321,13 @@
 
   <p class="beat fade">شوارع أعرف كل حجر فيها، وبيت عمره ما كان هادي.</p>
 
-  <p class="beat fade">ولما أزهق من الورق، بطلع على السطح. من فوق، الدنيا بتبان أصغر، والامتحان بيفضل بنفس حجمه.</p>
+  <p class="beat fade">ولما أزهق من الورق، بطلع على <button class="secret" type="button" aria-expanded="false">السطح</button><span class="aside">من فوق بشوف القطر بيمشي، وبفكر إني لازم ألحق حاجة قبل ما يفوت وقته.</span>. من فوق، الدنيا بتبان أصغر، والامتحان بيفضل بنفس حجمه.</p>
 
   <div class="hairline" aria-hidden="true"></div>
 
   <p class="beat beat--big fade">تالتة ثانوي، ٢٠٢٧.<br>علمي رياضة.</p>
 
-  <p class="beat fade">سنة بتاخد منك كل حاجة، وبترجّعلك حاجة واحدة: إنك تعرف مين إنت لما الدنيا تضغط.</p>
+  <p class="beat fade" data-type>سنة بتاخد منك كل حاجة، وبترجّعلك حاجة واحدة: إنك تعرف مين إنت لما الدنيا تضغط.</p>
 
   <p class="beat beat--say beat--cool fade">الناس بتقول سنة مصيرية. أنا شايفها سنة كشف.</p>
 
@@ -219,7 +343,7 @@
 
   <div class="hairline" aria-hidden="true"></div>
 
-  <p class="beat fade">بدأت بـ MIT App Inventor، وطلعلي لقب «مبدع في MIT App Inventor»، ومن ساعتها مش ببطّل.</p>
+  <p class="beat fade">بدأت بـ MIT App Inventor، وطلعلي <button class="secret" type="button" aria-expanded="false">لقب «مبدع في MIT App Inventor»</button><span class="aside">اللقب مش شهادة معلّقة على حيطة. ده إحساس إني بدأت، وإن اللي جاي أكبر من اللي فات.</span>، ومن ساعتها مش ببطّل.</p>
 
   <p class="beat fade">بايثون، مواقع، تطبيقات، وأدوات صغيرة بتخلّي حياة حد أسهل. مئات المشاريع، وكل واحد فيهم كان فكرة جاتلي في نص الليل.</p>
 
@@ -235,19 +359,37 @@
 
   <div class="hairline" aria-hidden="true"></div>
 
-  <p class="beat fade">أم كلثوم، وردة، عبد الحليم، فيروز. الأغاني اللي بتقول اللي أنا مش عارف أقوله.</p>
+  <p class="beat fade">أم كلثوم، وردة، عبد الحليم، <button class="secret" type="button" aria-expanded="false">فيروز</button><span class="aside">فيروز هي اللي بشغّلها لما أحتاج الدنيا تهدى شوية، مش لما أكون مبسوط.</span>. الأغاني اللي بتقول اللي أنا مش عارف أقوله.</p>
 
   <p class="beat fade">الليل، والبحر، والطيارة اللي بتعدّي وأنا رافع عيني. وهاري بوتر. ولغات بتعلمها لوحدي، آخرها العبري، لمجرد إن اللغة نفسها بتشدّني.</p>
 
-  <p class="beat fade">بطفي النور، وبلبس حاجة واسعة، وبفتح فيلم أجنبي لوحدي. بحب اللقطة اللي بتقعد أطول من اللازم، والموسيقى اللي بتبدأ قبل الكلام، والأفلام اللي بتخلّيك ساكت بعد ما تخلص.</p>
+  <p class="beat fade">بطفي النور، وبلبس حاجة واسعة، وبفتح <button class="secret" type="button" aria-expanded="false">فيلم أجنبي</button><span class="aside">بحب أشوف الفيلم مرتين: مرة للقصة، ومرة تانية للموسيقى واللقطات اللي مفيهاش كلام.</span> لوحدي. بحب اللقطة اللي بتقعد أطول من اللازم، والموسيقى اللي بتبدأ قبل الكلام، والأفلام اللي بتخلّيك ساكت بعد ما تخلص.</p>
 
   <p class="beat beat--say beat--cool fade">بحب الحاجات اللي بتخلّيني أحسّ إن الدنيا أوسع من الأوضة اللي أنا فيها.</p>
 
+  <div class="hairline" aria-hidden="true"></div>
+
+  <p class="beat fade">وفي ناس مش هينفع أكتب أسماءهم، بس من غيرهم الصفحة دي ناقصة.</p>
+
+  <p class="beat fade">أصحابي بيتكلموا بالشتيمة، وبعد الشتيمة بيسألوا: إنت كلت؟ ده كل الحب اللي أعرفه، ومش عايز غيره.</p>
+
+  <p class="beat fade">كل واحد فينا له اسم تاني. اسم طلع في يوم هزار، وبقى حقيقي أكتر من الاسم اللي في البطاقة.</p>
+
+  <p class="beat fade">وفيه فويس نوتس بتوصل بعد نص الليل، بتسمعها الصبح تاني كأنها نكتة جديدة، وبتفضل محفوظة على التليفون.</p>
+
+  <p class="beat fade">وكل خميس خطة: نتمشى، ناكل شاورما، ونقول إننا هنعمل حاجة كبيرة الأسبوع الجاي. بنعمل الخميس بس، وده كفاية.</p>
+
+  <p class="beat fade">وأيام الامتحانات بنختفي كلنا. بنرجع بعدها كأن مفيش حاجة، ونسأل بعض نفس السؤال: ذاكرت؟</p>
+
+  <p class="beat fade">وفيه <button class="secret" type="button" aria-expanded="false">اللي بيسأل عني</button><span class="aside">مش بيسأل «إنت كويس؟» على طول. بيبعت حاجة تضحّك، وده سؤاله الحقيقي.</span> من غير ما أقول إني تعبان.</p>
+
+  <p class="beat beat--say beat--cool fade">أنا مش هكتب أسماءهم على موقع، بس كل حاجة حلوة في الصفحة دي ليها فضل عليهم.</p>
+
   <div class="silence" aria-hidden="true"></div>
 
-  <p class="beat fade">وسنة كاملة وأنا بدفع تمن حب مش ليا.</p>
+  <p class="beat fade">وسنة كاملة وأنا بدفع تمن حاجة مش ليا، وبحاول أرضي حد مش هيترضى.</p>
 
-  <p class="beat fade">كل مرة أقول خلاص، ألاقي نفسي راجع لنفس الفيلم، ونفس المشهد، ونفس الوش.</p>
+  <p class="beat fade">كل مرة أقول خلاص، ألاقي نفسي راجع لنفس الحكاية، ونفس آخرها.</p>
 
   <p class="beat beat--say fade">الوجع مبيخلصش بالكلام، بيخلص بالوقت. وأنا ادّيت الوقت وقته.</p>
 
@@ -273,7 +415,41 @@
 
   <p class="beat beat--say fade">اللي كسرني علّمني، واللي علّمني هو اللي بستخدمه دلوقتي.</p>
 
-  <div class="hairline" aria-hidden="true"></div>
+  
+  <div class="world" id="world">
+    <p class="beat beat--say fade">وكل حاجة حصلتلي ليها مكان. تعالَ أوريك المدينة، بس من غير خريطة.</p>
+    <div class="stage" id="stage">
+      <canvas id="scene3d"></canvas>
+      <div class="stage__hud"><b>المدينة</b> · استكشف بالراحة</div>
+      <div class="stage__card" id="placeCard">
+        <p><b id="cardTitle">—</b><span id="cardLine"></span></p>
+        <button class="enter" id="enterBtn" type="button">ادخل</button>
+      </div>
+      <div class="joy" id="joy" aria-hidden="true"><i id="joyKnob"></i></div>
+      <div class="stage__hint">اسحب على الشاشة للحركة<br>أو استخدم الأسهم</div>
+      <div class="placeview" id="placeview" role="dialog" aria-modal="true" aria-labelledby="pvTitle">
+        <h3 id="pvTitle">—</h3>
+        <p id="pvText">—</p>
+        <button id="pvClose" type="button">اقفل وكمّل</button>
+      </div>
+    </div>
+    <ul class="places" id="places" aria-label="أماكن في المدينة"></ul>
+  </div>
+
+  <section class="people" aria-label="الناس">
+    <p class="beat beat--say fade">وفي ناس في الحكاية، مش في الصورة.</p>
+    <p class="beat fade">مش هكتب أسماءهم، ومش هحط صورهم. الشخصيات بس، لأن اللي بيفضل من الناس هو اللي بيعملوه فيك.</p>
+    <ul class="cast">
+      <li class="fade" data-name=""><b>اللي بيضحّك</b><span>بيحوّل اليوم الوحش لضحكة قبل ما يخلص. من غيره الأسبوع بيبقى أطول.</span></li>
+      <li class="fade" data-name=""><b>اللي ساكت</b><span>مش بيسأل كتير. بس لما يقعد جنبي، الكلام بيبقى أقل واجب.</span></li>
+      <li class="fade" data-name=""><b>اللي بيسند</b><span>بيشيل معايا من غير ما يعدّ. عمره ما قال «أنا عملتلك».</span></li>
+      <li class="fade" data-name=""><b>اللي بيشدّ في وقت الضيق</b><span>بيبان بالظبط لما الدنيا تضيق. من غير كلام كتير، بيفضل واقف.</span></li>
+      <li class="fade" data-name=""><b>اللي بيختفي</b><span>بييجي وقت الحاجة وبعدين يغيب. اتعلمت إن ده مش قسوة، دي طريقته.</span></li>
+    </ul>
+    <p class="beat beat--quiet fade">والفكرة أصلها منهم. لو الأسماء نزلت هنا يوم، هتكون بموافقتهم. الحق محفوظ لأصحابه.</p>
+  </section>
+
+<div class="hairline" aria-hidden="true"></div>
 
   <p class="beat fade">وفي وسط كل ده، فيه حاجة ثابتة. مسلم، وبحاول. بقرأ، وبسمع، وبنسى، وبفتكر.</p>
 
@@ -287,7 +463,9 @@
 
   <p class="beat fade" id="countdown">مش عارف بكرة شكله إيه.</p>
 
-  <p class="beat beat--big fade">بس عارف إني مش هبطّل.</p>
+  <p class="beat beat--quiet fade"><button class="secret" type="button" aria-expanded="false">يونيو ٢٠٢٧</button><span class="aside">العد التنازلي مش للامتحان. العد التنازلي للحياة اللي بعديه.</span></p>
+
+  <p class="beat beat--big fade" data-type>بس عارف إني مش هبطّل.</p>
 
   <section class="end" id="end">
     <h2 class="fade">لو حياتي بقت موقع،<br>فده اللينك.</h2>
@@ -318,17 +496,27 @@
 
   /* fade in */
   (function(){
-    var items = document.querySelectorAll('.fade');
-    if(!('IntersectionObserver' in window)){
-      for(var i=0;i<items.length;i++) items[i].classList.add('in');
-      return;
+    var items = [].slice.call(document.querySelectorAll('.fade'));
+    function reveal(){
+      var vh = window.innerHeight || 800;
+      for(var i=0;i<items.length;i++){
+        var el = items[i];
+        if(el.classList.contains('in')) continue;
+        var r = el.getBoundingClientRect();
+        if(r.top < vh * 0.94 && r.bottom > -40) el.classList.add('in');
+      }
     }
-    var io = new IntersectionObserver(function(entries){
-      entries.forEach(function(e){
-        if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
-      });
-    }, {rootMargin:'0px 0px -8% 0px', threshold:0.2});
-    for(var i=0;i<items.length;i++) io.observe(items[i]);
+    window.addEventListener('scroll', reveal, {passive:true});
+    window.addEventListener('resize', reveal);
+    window.addEventListener('load', reveal);
+    reveal();
+    if('IntersectionObserver' in window){
+      var io = new IntersectionObserver(function(entries){
+        entries.forEach(function(e){ if(e.isIntersecting) e.target.classList.add('in'); });
+      }, {rootMargin:'0px 0px -6% 0px', threshold:0.12});
+      items.forEach(function(el){ io.observe(el); });
+    }
+    setTimeout(reveal, 350);
   })();
 
   /* progress + light */
@@ -411,13 +599,135 @@
   }
   soundBtn.addEventListener('click', function(){ setSound(!soundOn); });
 
-  function go(){
-    var t = document.getElementById('top');
-    var first = document.querySelector('.beat');
-    if(first) first.scrollIntoView({behavior: reduce ? 'auto' : 'smooth', block:'center'});
+
+
+
+
+  /* typewriter */
+  (function(){
+    if(reduce) return;
+    var els = document.querySelectorAll('[data-type]');
+    if(!('IntersectionObserver' in window)) return;
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(!e.isIntersecting) return;
+        var el = e.target;
+        io.unobserve(el);
+        var full = el.textContent;
+        var h = el.getBoundingClientRect().height;
+        el.style.minHeight = h + 'px';
+        el.textContent = '';
+        el.classList.add('typed');
+        el.setAttribute('aria-label', full);
+        var i = 0;
+        var t = setInterval(function(){
+          i += 2;
+          el.textContent = full.slice(0, i);
+          if(i >= full.length){ clearInterval(t); el.textContent = full; el.classList.remove('typed'); el.style.minHeight=''; }
+        }, 30);
+      });
+    }, {threshold:0.3});
+    for(var i=0;i<els.length;i++) io.observe(els[i]);
+  })();
+
+  /* rotating word */
+  (function(){
+    var r = document.querySelector('.rotator');
+    if(!r || reduce) return;
+    var words = (r.getAttribute('data-words') || '').split('|');
+    var i = 0;
+    setInterval(function(){
+      r.classList.add('out');
+      setTimeout(function(){
+        i = (i + 1) % words.length;
+        r.textContent = words[i];
+        r.classList.remove('out');
+      }, 460);
+    }, 2800);
+  })();
+
+  /* drifting shapes */
+  (function(){
+    if(reduce) return;
+    var items = [].slice.call(document.querySelectorAll('.drift'));
+    if(!items.length) return;
+    var ticking = false;
+    function update(){
+      for(var i=0;i<items.length;i++){
+        var sp = parseFloat(items[i].getAttribute('data-speed')) || 0.2;
+        items[i].style.transform = 'translate3d(0,' + (-window.scrollY * sp).toFixed(1) + 'px,0)';
+      }
+      ticking = false;
+    }
+    window.addEventListener('scroll', function(){ if(!ticking){ ticking = true; requestAnimationFrame(update); } }, {passive:true});
+    update();
+  })();
+
+  /* soft sound on reveal */
+  function blip(freq){
+    if(!pad || !soundOn) return;
+    var ctx = pad.ctx, o = ctx.createOscillator(), g = ctx.createGain();
+    o.type = 'sine'; o.frequency.value = freq || 520;
+    g.gain.value = 0.0001;
+    o.connect(g); g.connect(pad.master);
+    var t = ctx.currentTime;
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(0.05, t + 0.02);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.5);
+    o.start(t); o.stop(t + 0.55);
   }
-  document.getElementById('startBtn').addEventListener('click', function(){ setSound(true); go(); });
-  document.getElementById('quietBtn').addEventListener('click', function(){ setSound(false); go(); });
+
+  /* secrets */
+  (function(){
+    var secs = document.querySelectorAll('.secret');
+    Array.prototype.forEach.call(secs, function(btn){
+      btn.addEventListener('click', function(){
+        var aside = btn.nextElementSibling;
+        var open = btn.getAttribute('aria-expanded') === 'true';
+        btn.setAttribute('aria-expanded', open ? 'false' : 'true');
+        if(aside && aside.classList.contains('aside')) aside.classList.toggle('open', !open);
+        if(!open) blip(560);
+      });
+    });
+  })();
+
+  /* pointer light + star response */
+  (function(){
+    var mx = window.innerWidth/2, my = window.innerHeight/2;
+    var raf = null;
+    function apply(){
+      root.style.setProperty('--mx', mx + 'px');
+      root.style.setProperty('--my', my + 'px');
+      raf = null;
+    }
+    window.addEventListener('pointermove', function(e){
+      if(e.pointerType === 'touch') return;
+      document.body.classList.add('has-pointer');
+      mx = e.clientX; my = e.clientY;
+      if(!raf) raf = requestAnimationFrame(apply);
+    }, {passive:true});
+    window.__pointer = function(){ return {x:mx, y:my}; };
+  })();
+
+  /* parallax drift */
+  (function(){
+    if(reduce) return;
+    var beats = [].slice.call(document.querySelectorAll('.beat'));
+    var ticking = false;
+    function update(){
+      var mid = window.innerHeight / 2;
+      for(var i=0;i<beats.length;i++){
+        var r = beats[i].getBoundingClientRect();
+        var d = (r.top + r.height/2 - mid) / window.innerHeight;
+        var y = Math.max(-26, Math.min(26, d * -14));
+        beats[i].style.transform = 'translate3d(0,' + y.toFixed(1) + 'px,0)';
+      }
+      ticking = false;
+    }
+    window.addEventListener('scroll', function(){ if(!ticking){ ticking = true; requestAnimationFrame(update); } }, {passive:true});
+    window.addEventListener('resize', update);
+    update();
+  })();
 
   /* stars */
   (function(){
@@ -435,9 +745,19 @@
     }
     function draw(){
       ctx.clearRect(0,0,w,h);
+      var p = window.__pointer ? window.__pointer() : null;
       for(var i=0;i<stars.length;i++){
         var st = stars[i]; st.a += st.s;
-        ctx.beginPath(); ctx.arc(st.x, st.y, st.r, 0, Math.PI*2);
+        var dx = 0, dy = 0;
+        if(p){
+          var vx = st.x - p.x, vy = st.y - p.y;
+          var dist = Math.sqrt(vx*vx + vy*vy);
+          if(dist < 130 && dist > 0.1){
+            var push = (130 - dist) / 130 * 16;
+            dx = (vx / dist) * push; dy = (vy / dist) * push;
+          }
+        }
+        ctx.beginPath(); ctx.arc(st.x + dx, st.y + dy, st.r, 0, Math.PI*2);
         ctx.fillStyle = 'rgba(241,235,226,' + (.14 + Math.abs(Math.sin(st.a))*.42).toFixed(3) + ')';
         ctx.fill();
       }
@@ -449,5 +769,505 @@
   })();
 })();
 </script>
+<script>
+/* ---------- the world: a small low-poly city you can walk through ---------- */
+(function(){
+  var stage = document.getElementById('stage');
+  var canvas = document.getElementById('scene3d');
+  if(!stage || !canvas) return;
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  var gl = canvas.getContext('webgl', {antialias:true, alpha:false, powerPreference:'low-power', preserveDrawingBuffer:true});
+  if(!gl){ stage.classList.add('nowebgl'); return; }
+
+  var PLACES = [
+    {id:'home',   x:-24, z:0,  title:'البيت من بره', line:'النور اللي في الأوضة',
+     text:'بشوف النور اللي في الأوضة وأنا راجع، وأقول لنفسي: لسه فيه وقت. الباب من بره بيفضل باب، مهما اللي جواه اتغير.'},
+    {id:'alpha',  x:-46, z:0,  title:'ألفا',          line:'القعدة اللي بعد الدرس',
+     text:'هنا القعدة اللي بعد الدرس. الضحك اللي بيخلّي اليوم أخف، والكلام اللي مش بيتقال في البيت.'},
+    {id:'center', x:24,  z:0,  title:'سنتر ابن سينا', line:'ورق وطابور وشرح',
+     text:'هنا الدروس: الطابور، والورق، والشرح اللي بيدخل من ودني ويطلع من التانية. هنا اتعلمت إن الفهم أبطأ من الحفظ، وبيفضل أطول.'},
+    {id:'street', x:46,  z:0,  title:'الشارع',        line:'كل حاجة بتحصل هنا',
+     text:'هنا كل حاجة بتحصل: القعدة، والكلام، والوقفة اللي من غير سبب. الشارع بيعرف أكتر من اللي بيتكتب.'},
+    {id:'roof',   x:0,   z:-34, title:'السطح',        line:'الدنيا من فوق',
+     text:'من فوق، الدنيا بتبان أصغر. بس الامتحان بيفضل بنفس حجمه.'},
+    {id:'metro',  x:0,   z:34,  title:'المترو',       line:'أفكار وأنا واقف',
+     text:'أحلى أفكاري جاتلي وأنا واقف في المترو، وسط ناس مش عارفاني. هنا مفيش حد مستني مني حاجة، فبفكر بحرية.'}
+  ];
+
+  /* ---- shaders ---- */
+  var VS = 'attribute vec3 aPos; attribute vec3 aCol;' +
+    'uniform mat4 uMVP; uniform vec3 uCam;' +
+    'varying vec3 vCol; varying float vFog;' +
+    'void main(){ gl_Position = uMVP * vec4(aPos,1.0); vCol = aCol;' +
+    ' float d = length(aPos - uCam); vFog = clamp((d - 55.0) / 130.0, 0.0, 1.0);' +
+    ' gl_PointSize = 2.0; }';
+  var FS = 'precision mediump float; varying vec3 vCol; varying float vFog;' +
+    'uniform vec3 uFog; uniform vec3 uAdd; uniform float uAlpha;' +
+    'void main(){ vec3 c = mix(vCol, uFog, vFog) + uAdd; gl_FragColor = vec4(c, uAlpha); }';
+
+  function compile(type, src){
+    var sh = gl.createShader(type); gl.shaderSource(sh, src); gl.compileShader(sh);
+    if(!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) return null;
+    return sh;
+  }
+  var vs = compile(gl.VERTEX_SHADER, VS), fs = compile(gl.FRAGMENT_SHADER, FS);
+  if(!vs || !fs) return;
+  var prog = gl.createProgram();
+  gl.attachShader(prog, vs); gl.attachShader(prog, fs); gl.linkProgram(prog);
+  if(!gl.getProgramParameter(prog, gl.LINK_STATUS)) return;
+  gl.useProgram(prog);
+
+  var loc = {
+    aPos: gl.getAttribLocation(prog, 'aPos'),
+    aCol: gl.getAttribLocation(prog, 'aCol'),
+    uMVP: gl.getUniformLocation(prog, 'uMVP'),
+    uCam: gl.getUniformLocation(prog, 'uCam'),
+    uFog: gl.getUniformLocation(prog, 'uFog'),
+    uAdd: gl.getUniformLocation(prog, 'uAdd'),
+    uAlpha: gl.getUniformLocation(prog, 'uAlpha')
+  };
+
+  /* ---- geometry ---- */
+  var world = [];
+  var glow  = [];
+
+  function pushBox(arr, cx, cy, cz, sx, sy, sz, col){
+    var x0 = cx - sx/2, x1 = cx + sx/2, y0 = cy - sy/2, y1 = cy + sy/2, z0 = cz - sz/2, z1 = cz + sz/2;
+    function tri(ax,ay,az, bx,by,bz, cx2,cy2,cz2, k){
+      var r = col[0]*k, g = col[1]*k, b = col[2]*k;
+      arr.push(ax,ay,az,r,g,b, bx,by,bz,r,g,b, cx2,cy2,cz2,r,g,b);
+    }
+    function quad(ax,ay,az, bx,by,bz, cx2,cy2,cz2, dx,dy,dz, k){
+      tri(ax,ay,az, bx,by,bz, cx2,cy2,cz2, k);
+      tri(ax,ay,az, cx2,cy2,cz2, dx,dy,dz, k);
+    }
+    quad(x0,y1,z0, x1,y1,z0, x1,y1,z1, x0,y1,z1, 1.0);
+    quad(x0,y0,z1, x1,y0,z1, x1,y1,z1, x0,y1,z1, 0.86);
+    quad(x1,y0,z0, x0,y0,z0, x0,y1,z0, x1,y1,z0, 0.58);
+    quad(x1,y0,z1, x1,y0,z0, x1,y1,z0, x1,y1,z1, 0.70);
+    quad(x0,y0,z0, x0,y0,z1, x0,y1,z1, x0,y1,z0, 0.48);
+  }
+
+  (function ground(){
+    var c = [0.055, 0.062, 0.082], s = 420;
+    world.push(-s,0,-s, c[0],c[1],c[2],  s,0,-s, c[0],c[1],c[2],  s,0,s, c[0],c[1],c[2]);
+    world.push(-s,0,-s, c[0],c[1],c[2],  s,0,s, c[0],c[1],c[2],  -s,0,s, c[0],c[1],c[2]);
+  })();
+
+  (function roads(){
+    var c = [0.10, 0.11, 0.135];
+    pushBox(world, 0, 0.02, 0, 12, 0.04, 300, c);
+    pushBox(world, 0, 0.02, 0, 300, 0.04, 12, c);
+    pushBox(world, 0, 0.03, 0, 26, 0.05, 26, [0.115,0.125,0.15]);
+    /* أرصفة */
+    pushBox(world, 6.4, 0.13, 0, 0.5, 0.26, 280, [0.16,0.17,0.2]);
+    pushBox(world, -6.4, 0.13, 0, 0.5, 0.26, 280, [0.16,0.17,0.2]);
+    pushBox(world, 0, 0.13, 6.4, 280, 0.26, 0.5, [0.16,0.17,0.2]);
+    pushBox(world, 0, 0.13, -6.4, 280, 0.26, 0.5, [0.16,0.17,0.2]);
+    /* خط الطريق */
+    for(var d=1;d<=9;d++){
+      pushBox(glow, 0, 0.05, d*13, 0.45, 0.02, 4.5, [0.5,0.44,0.34]);
+      pushBox(glow, 0, 0.05, -d*13, 0.45, 0.02, 4.5, [0.5,0.44,0.34]);
+      pushBox(glow, d*13, 0.05, 0, 4.5, 0.02, 0.45, [0.5,0.44,0.34]);
+      pushBox(glow, -d*13, 0.05, 0, 4.5, 0.02, 0.45, [0.5,0.44,0.34]);
+    }
+    /* تعدية المشاة عند التقاطع */
+    for(var w2=0;w2<5;w2++){
+      pushBox(glow, -4 + w2*2, 0.05, 8.5, 0.7, 0.02, 3.4, [0.55,0.52,0.45]);
+      pushBox(glow, -4 + w2*2, 0.05, -8.5, 0.7, 0.02, 3.4, [0.55,0.52,0.45]);
+    }
+  })();
+
+  var boxes = [];
+  (function city(){
+    var seed = 20262027;
+    function rnd(){ seed = (seed * 1103515245 + 12345) % 2147483648; return seed / 2147483648; }
+    var palette = [
+      [0.24,0.26,0.32],[0.29,0.27,0.30],[0.21,0.25,0.31],
+      [0.31,0.28,0.25],[0.23,0.26,0.29],[0.27,0.25,0.28]
+    ];
+    for(var i=-3;i<=3;i++){
+      for(var j=-3;j<=3;j++){
+        if(i===0 || j===0) continue;
+        var cx = i*22, cz = j*22;
+        var w = 20 + rnd()*4, d = 20 + rnd()*4;
+        var h = 8 + Math.pow(rnd(), 2) * 34;
+        var col = palette[Math.floor(rnd()*palette.length)];
+        pushBox(world, cx, h/2, cz, w, h, d, col);
+        boxes.push({x:cx, z:cz, hw:w/2, hd:d/2});
+        var n = 3 + Math.floor(rnd()*6);
+        for(var k=0;k<n;k++){
+          var y = 3 + rnd() * Math.max(2, h-5);
+          var side = Math.floor(rnd()*4);
+          var wc = [0.95, 0.70, 0.38];
+          var ww = 1.6, wh = 1.1;
+          if(side===0) pushBox(glow, cx, y, cz + d/2 + 0.02, ww, wh, 0.04, wc);
+          else if(side===1) pushBox(glow, cx, y, cz - d/2 - 0.02, ww, wh, 0.04, wc);
+          else if(side===2) pushBox(glow, cx + w/2 + 0.02, y, cz, 0.04, wh, ww, wc);
+          else pushBox(glow, cx - w/2 - 0.02, y, cz, 0.04, wh, ww, wc);
+        }
+      }
+    }
+    /* السطح: برج بعيد */
+    pushBox(world, 0, 26, -46, 14, 52, 14, [0.22,0.24,0.29]);
+    boxes.push({x:0, z:-46, hw:7, hd:7});
+    pushBox(world, 0, 53, -46, 16, 1.2, 16, [0.28,0.29,0.33]);
+    /* أبراج بعيدة للعمق */
+    pushBox(world, 58, 34, 58, 18, 68, 18, [0.16,0.17,0.21]);
+    pushBox(world, -62, 26, 62, 16, 52, 16, [0.15,0.16,0.20]);
+    pushBox(world, 66, 30, -60, 20, 60, 20, [0.14,0.15,0.19]);
+    pushBox(world, -70, 22, -66, 18, 44, 18, [0.15,0.16,0.19]);
+    /* البيت من بره */
+    pushBox(world, -24, 2.6, 9, 12, 5.2, 10, [0.27,0.24,0.22]);
+    boxes.push({x:-24, z:9, hw:6, hd:5});
+    pushBox(glow, -24, 2.6, 14.1, 2.2, 1.6, 0.05, [0.98,0.75,0.45]);
+    /* ألفا: قعدة صغيرة */
+    pushBox(world, -46, 2.3, 11, 14, 4.6, 10, [0.26,0.23,0.21]);
+    boxes.push({x:-46, z:11, hw:7, hd:5});
+    pushBox(glow, -46, 2.4, 16.1, 8, 1.5, 0.05, [1.0,0.8,0.5]);
+    pushBox(world, -40, 0.5, 4, 1.6, 1.0, 1.6, [0.20,0.19,0.18]);
+    pushBox(world, -52, 0.5, 4, 1.6, 1.0, 1.6, [0.20,0.19,0.18]);
+    /* سنتر ابن سينا */
+    pushBox(world, 24, 6, 14, 20, 12, 14, [0.25,0.25,0.27]);
+    boxes.push({x:24, z:14, hw:10, hd:7});
+    for(var m=0;m<5;m++) pushBox(glow, 16 + m*4, 6, 6.9, 2.2, 1.3, 0.05, [0.75,0.85,0.95]);
+    /* المترو */
+    pushBox(world, 14, 2.2, 40, 14, 4.4, 18, [0.23,0.24,0.27]);
+    boxes.push({x:14, z:40, hw:7, hd:9});
+    pushBox(world, 14, 4.9, 40, 15, 0.5, 19, [0.30,0.31,0.34]);
+    for(var m2=0;m2<4;m2++) pushBox(glow, 9 + m2*3.4, 4.4, 30.9, 1.4, 0.32, 0.08, [0.95,0.9,0.75]);
+    /* الشارع: عمود نور كل شوية على الطريقين */
+    for(var r2=-5;r2<=5;r2++){
+      var zz = r2*14;
+      pushBox(world, 7.6, 3.6, zz, 0.22, 7.2, 0.22, [0.19,0.20,0.23]);
+      pushBox(glow, 7.6, 7.4, zz, 1.5, 0.5, 1.5, [1.0,0.84,0.55]);
+      pushBox(world, -7.6, 3.6, zz + 7, 0.22, 7.2, 0.22, [0.19,0.20,0.23]);
+      pushBox(glow, -7.6, 7.4, zz + 7, 1.5, 0.5, 1.5, [1.0,0.84,0.55]);
+    }
+    for(var r3=-5;r3<=5;r3++){
+      var xx = r3*14;
+      pushBox(world, xx, 3.6, 7.6, 0.22, 7.2, 0.22, [0.19,0.20,0.23]);
+      pushBox(glow, xx, 7.4, 7.6, 1.5, 0.5, 1.5, [1.0,0.84,0.55]);
+    }
+  })();
+
+  PLACES.forEach(function(p){
+    var seg = 26, rad = 3.4;
+    for(var i=0;i<seg;i++){
+      var a0 = (i/seg)*Math.PI*2, a1 = ((i+1)/seg)*Math.PI*2;
+      var c = [1.0, 0.68, 0.34];
+      glow.push(
+        p.x + Math.cos(a0)*rad, 0.06, p.z + Math.sin(a0)*rad, c[0],c[1],c[2],
+        p.x + Math.cos(a1)*rad, 0.06, p.z + Math.sin(a1)*rad, c[0],c[1],c[2],
+        p.x + Math.cos(a1)*(rad-0.5), 0.06, p.z + Math.sin(a1)*(rad-0.5), c[0],c[1],c[2]
+      );
+      glow.push(
+        p.x + Math.cos(a0)*rad, 0.06, p.z + Math.sin(a0)*rad, c[0],c[1],c[2],
+        p.x + Math.cos(a1)*(rad-0.5), 0.06, p.z + Math.sin(a1)*(rad-0.5), c[0],c[1],c[2],
+        p.x + Math.cos(a0)*(rad-0.5), 0.06, p.z + Math.sin(a0)*(rad-0.5), c[0],c[1],c[2]
+      );
+    }
+    pushBox(glow, p.x, 9, p.z, 0.5, 18, 0.5, [0.9,0.6,0.3]);
+  });
+
+  var RAIN = 600;
+  var rain = new Float32Array(RAIN*3);
+  for(var i=0;i<RAIN;i++){
+    rain[i*3] = (Math.random()-0.5)*220;
+    rain[i*3+1] = Math.random()*60;
+    rain[i*3+2] = (Math.random()-0.5)*220;
+  }
+
+  function buffer(data){
+    var b = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, b);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(data), gl.STATIC_DRAW);
+    return b;
+  }
+  var worldBuf = buffer(world), glowBuf = buffer(glow), rainBuf = buffer(rain);
+  var worldCount = world.length/6, glowCount = glow.length/6;
+
+  function perspective(out, fovy, aspect, near, far){
+    var f = 1/Math.tan(fovy/2), nf = 1/(near-far);
+    out[0]=f/aspect; out[1]=0; out[2]=0; out[3]=0;
+    out[4]=0; out[5]=f; out[6]=0; out[7]=0;
+    out[8]=0; out[9]=0; out[10]=(far+near)*nf; out[11]=-1;
+    out[12]=0; out[13]=0; out[14]=2*far*near*nf; out[15]=0;
+    return out;
+  }
+  function lookAt(out, eye, center, up){
+    var zx=eye[0]-center[0], zy=eye[1]-center[1], zz=eye[2]-center[2];
+    var l=Math.sqrt(zx*zx+zy*zy+zz*zz)||1; zx/=l; zy/=l; zz/=l;
+    var xx=up[1]*zz-up[2]*zy, xy=up[2]*zx-up[0]*zz, xz=up[0]*zy-up[1]*zx;
+    l=Math.sqrt(xx*xx+xy*xy+xz*xz)||1; xx/=l; xy/=l; xz/=l;
+    var yx=zy*xz-zz*xy, yy=zz*xx-zx*xz, yz=zx*xy-zy*xx;
+    out[0]=xx; out[1]=yx; out[2]=zx; out[3]=0;
+    out[4]=xy; out[5]=yy; out[6]=zy; out[7]=0;
+    out[8]=xz; out[9]=yz; out[10]=zz; out[11]=0;
+    out[12]=-(xx*eye[0]+xy*eye[1]+xz*eye[2]);
+    out[13]=-(yx*eye[0]+yy*eye[1]+yz*eye[2]);
+    out[14]=-(zx*eye[0]+zy*eye[1]+zz*eye[2]);
+    out[15]=1;
+    return out;
+  }
+  function mul(out,a,b){
+    for(var c=0;c<4;c++){
+      for(var r=0;r<4;r++){
+        out[c*4+r] = a[r]*b[c*4] + a[4+r]*b[c*4+1] + a[8+r]*b[c*4+2] + a[12+r]*b[c*4+3];
+      }
+    }
+    return out;
+  }
+
+  var proj = new Float32Array(16), view = new Float32Array(16), mvp = new Float32Array(16);
+
+  var player = {x:0, z:-12, yaw:0};
+  var camPos = [0, 6, 24];
+  var move = {x:0, y:0};
+  var keys = {};
+  var running = false;
+
+  function collides(x, z){
+    for(var i=0;i<boxes.length;i++){
+      var b = boxes[i];
+      if(Math.abs(x - b.x) < b.hw + 0.9 && Math.abs(z - b.z) < b.hd + 0.9) return true;
+    }
+    return false;
+  }
+
+  window.addEventListener('keydown', function(e){
+    var k = (e.key || '').toLowerCase();
+    if(['arrowup','arrowdown','arrowleft','arrowright','w','a','s','d','shift'].indexOf(k) === -1) return;
+    if(!visible) return;
+    keys[k] = true;
+    if(k === 'shift') running = true;
+    e.preventDefault();
+  }, {passive:false});
+  window.addEventListener('keyup', function(e){
+    var k = (e.key || '').toLowerCase();
+    keys[k] = false;
+    if(k === 'shift') running = false;
+  });
+
+  var joy = document.getElementById('joy'), knob = document.getElementById('joyKnob');
+  var joyActive = false, joyId = null, joyCenter = null;
+  function joyStart(e){
+    joyActive = true; joyId = e.pointerId;
+    var r = joy.getBoundingClientRect();
+    joyCenter = {x:r.left + r.width/2, y:r.top + r.height/2};
+    joyMove(e);
+    try{ joy.setPointerCapture(e.pointerId); }catch(err){}
+    e.preventDefault();
+  }
+  function joyMove(e){
+    if(!joyActive || e.pointerId !== joyId) return;
+    var dx = e.clientX - joyCenter.x, dy = e.clientY - joyCenter.y;
+    var max = 34, len = Math.sqrt(dx*dx+dy*dy);
+    if(len > max){ dx = dx/len*max; dy = dy/len*max; }
+    knob.style.transform = 'translate(' + dx.toFixed(1) + 'px,' + dy.toFixed(1) + 'px)';
+    move.x = dx/max; move.y = dy/max;
+    e.preventDefault();
+  }
+  function joyEnd(e){
+    if(e.pointerId !== joyId) return;
+    joyActive = false; joyId = null; move.x = 0; move.y = 0;
+    knob.style.transform = '';
+  }
+  if(joy){
+    joy.addEventListener('pointerdown', joyStart);
+    joy.addEventListener('pointermove', joyMove);
+    joy.addEventListener('pointerup', joyEnd);
+    joy.addEventListener('pointercancel', joyEnd);
+  }
+
+  var dragId = null, dragX = 0;
+  canvas.addEventListener('pointerdown', function(e){ dragId = e.pointerId; dragX = e.clientX; });
+  canvas.addEventListener('pointermove', function(e){
+    if(dragId === null || e.pointerId !== dragId) return;
+    var dx = e.clientX - dragX; dragX = e.clientX;
+    player.yaw -= dx * 0.006;
+  });
+  function endDrag(e){ if(e.pointerId === dragId) dragId = null; }
+  canvas.addEventListener('pointerup', endDrag);
+  canvas.addEventListener('pointercancel', endDrag);
+  canvas.addEventListener('pointerleave', endDrag);
+
+  var card = document.getElementById('placeCard');
+  var cardTitle = document.getElementById('cardTitle');
+  var cardLine = document.getElementById('cardLine');
+  var enterBtn = document.getElementById('enterBtn');
+  var pv = document.getElementById('placeview');
+  var pvTitle = document.getElementById('pvTitle');
+  var pvText = document.getElementById('pvText');
+  var pvClose = document.getElementById('pvClose');
+  var placesList = document.getElementById('places');
+  var near = null;
+
+  function openPlace(p){
+    pvTitle.textContent = p.title;
+    pvText.textContent = p.text;
+    pv.classList.add('show');
+    if(pvClose) pvClose.focus({preventScroll:true});
+  }
+  function closePlace(){ pv.classList.remove('show'); }
+
+  PLACES.forEach(function(p){
+    var li = document.createElement('li');
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = p.title;
+    b.addEventListener('click', function(){
+      player.x = p.x + 5; player.z = p.z + 5;
+      player.yaw = Math.atan2(p.x - player.x, p.z - player.z);
+      openPlace(p);
+    });
+    li.appendChild(b);
+    placesList.appendChild(li);
+  });
+
+  enterBtn.addEventListener('click', function(){ if(near) openPlace(near); });
+  pvClose.addEventListener('click', closePlace);
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape') closePlace();
+  });
+
+  var visible = false;
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(function(es){
+      es.forEach(function(en){ visible = en.isIntersecting; });
+    }, {threshold:0.05}).observe(stage);
+  } else { visible = true; }
+
+  function resize(){
+    var dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    var w = canvas.clientWidth || 1, h = canvas.clientHeight || 1;
+    if(canvas.width !== Math.floor(w*dpr) || canvas.height !== Math.floor(h*dpr)){
+      canvas.width = Math.floor(w*dpr); canvas.height = Math.floor(h*dpr);
+    }
+    gl.viewport(0, 0, canvas.width, canvas.height);
+  }
+  window.addEventListener('resize', resize);
+
+  var last = 0, clock = 0, dayT = 0.70;
+
+  function drawMesh(buf, count, alpha, add){
+    gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+    gl.enableVertexAttribArray(loc.aPos);
+    gl.vertexAttribPointer(loc.aPos, 3, gl.FLOAT, false, 24, 0);
+    gl.enableVertexAttribArray(loc.aCol);
+    gl.vertexAttribPointer(loc.aCol, 3, gl.FLOAT, false, 24, 12);
+    gl.uniform1f(loc.uAlpha, alpha);
+    gl.uniform3f(loc.uAdd, add[0], add[1], add[2]);
+    gl.drawArrays(gl.TRIANGLES, 0, count);
+  }
+
+  function frame(now){
+    requestAnimationFrame(frame);
+    if(!visible) return;
+    var dt = Math.min((now - last) / 1000 || 0.016, 0.05);
+    last = now;
+    clock += dt;
+    if(!reduce) dayT = (dayT + dt/170) % 1;
+
+    var f = 0, r = 0;
+    if(keys['arrowup'] || keys['w']) f += 1;
+    if(keys['arrowdown'] || keys['s']) f -= 1;
+    if(keys['arrowleft'] || keys['a']) r -= 1;
+    if(keys['arrowright'] || keys['d']) r += 1;
+    f -= move.y; r += move.x;
+    var speed = (running ? 15 : 7.5);
+    if(f || r){
+      var len = Math.sqrt(f*f + r*r) || 1;
+      f /= len; r /= len;
+      var fx = Math.sin(player.yaw), fz = Math.cos(player.yaw);
+      var rx = Math.cos(player.yaw), rz = -Math.sin(player.yaw);
+      var nx = player.x + (fx*f + rx*r) * speed * dt;
+      var nz = player.z + (fz*f + rz*r) * speed * dt;
+      if(!collides(nx, player.z)) player.x = nx;
+      if(!collides(player.x, nz)) player.z = nz;
+      player.x = Math.max(-140, Math.min(140, player.x));
+      player.z = Math.max(-140, Math.min(140, player.z));
+    }
+
+    var fx2 = Math.sin(player.yaw), fz2 = Math.cos(player.yaw);
+    var dist = 11, height = 5.9;
+    var tx = player.x - fx2*dist, ty = height, tz = player.z - fz2*dist;
+    var k = reduce ? 1 : Math.min(1, dt*6);
+    camPos[0] += (tx - camPos[0]) * k;
+    camPos[1] += (ty - camPos[1]) * k;
+    camPos[2] += (tz - camPos[2]) * k;
+
+    var best = null, bestD = 1e9;
+    for(var i=0;i<PLACES.length;i++){
+      var p = PLACES[i];
+      var d = Math.hypot(player.x - p.x, player.z - p.z);
+      if(d < bestD){ bestD = d; best = p; }
+    }
+    if(bestD < 13 && best !== near){
+      near = best;
+      cardTitle.textContent = best.title;
+      cardLine.textContent = best.line;
+      card.classList.add('show');
+    } else if(bestD >= 13 && near){
+      near = null;
+      card.classList.remove('show');
+    }
+
+    var day = 0.5 + 0.5*Math.sin(dayT*Math.PI*2 - Math.PI/2);
+    var night = 1 - day;
+    var skyDay = [0.14,0.17,0.23], skyNight = [0.015,0.02,0.045];
+    var sky = [
+      skyNight[0] + (skyDay[0]-skyNight[0])*day,
+      skyNight[1] + (skyDay[1]-skyNight[1])*day,
+      skyNight[2] + (skyDay[2]-skyNight[2])*day
+    ];
+    gl.clearColor(sky[0], sky[1], sky[2], 1);
+    gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+    gl.enable(gl.DEPTH_TEST);
+    gl.disable(gl.CULL_FACE);
+
+    resize();
+    var asp = canvas.width/canvas.height;
+    perspective(proj, (asp < 1 ? 86 : 60)*Math.PI/180, asp, 0.3, 320);
+    lookAt(view, camPos, [player.x, 3.3, player.z], [0,1,0]);
+    mul(mvp, proj, view);
+    gl.uniformMatrix4fv(loc.uMVP, false, mvp);
+    gl.uniform3f(loc.uCam, camPos[0], camPos[1], camPos[2]);
+    gl.uniform3f(loc.uFog, sky[0], sky[1], sky[2]);
+
+    gl.disable(gl.BLEND);
+    drawMesh(worldBuf, worldCount, 1, [0.015,0.016,0.02]);
+
+    gl.enable(gl.BLEND);
+    gl.blendFunc(gl.SRC_ALPHA, gl.ONE);
+    var glowAlpha = Math.min(0.8, night*0.7 + 0.16);
+    drawMesh(glowBuf, glowCount, glowAlpha, [night*0.05, night*0.04, night*0.02]);
+
+    var rainAmt = 0;
+    if(near && near.id === 'street') rainAmt = 1;
+    else if(night > 0.6) rainAmt = (night - 0.6) * 1.4;
+    if(rainAmt > 0.02){
+      for(var q=0;q<RAIN;q++){
+        rain[q*3+1] -= (14 + q%5) * dt;
+        if(rain[q*3+1] < 0){ rain[q*3+1] = 55; rain[q*3] = (Math.random()-0.5)*220; rain[q*3+2] = (Math.random()-0.5)*220; }
+      }
+      gl.bindBuffer(gl.ARRAY_BUFFER, rainBuf);
+      gl.bufferSubData(gl.ARRAY_BUFFER, 0, rain);
+      gl.enableVertexAttribArray(loc.aPos);
+      gl.vertexAttribPointer(loc.aPos, 3, gl.FLOAT, false, 0, 0);
+      gl.disableVertexAttribArray(loc.aCol);
+      gl.vertexAttrib3f(loc.aCol, 0.6, 0.7, 0.85);
+      gl.uniform1f(loc.uAlpha, 0.5 * rainAmt);
+      gl.uniform3f(loc.uAdd, 0,0,0);
+      gl.drawArrays(gl.POINTS, 0, RAIN);
+    }
+  }
+
+  resize();
+  requestAnimationFrame(frame);
+})();
+</script>
+
 </body>
 </html>
